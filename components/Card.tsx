@@ -11,8 +11,8 @@ export function Card({ children, className, hover = false }: CardProps) {
   return (
     <div
       className={cn(
-        'bg-white rounded-lg shadow-md border border-gray-100 p-6',
-        hover && 'transition-all duration-300 hover:shadow-xl hover:-translate-y-1',
+        'bg-surface rounded-xl border border-paper-border p-6 transition-all duration-200',
+        hover && 'hover:border-ink-900/30 hover:shadow-[0_12px_32px_-16px_rgba(14,16,20,0.18)] hover:-translate-y-0.5',
         className
       )}
     >
@@ -27,11 +27,7 @@ interface CardHeaderProps {
 }
 
 export function CardHeader({ children, className }: CardHeaderProps) {
-  return (
-    <div className={cn('mb-4', className)}>
-      {children}
-    </div>
-  );
+  return <div className={cn('mb-4', className)}>{children}</div>;
 }
 
 interface CardTitleProps {
@@ -41,7 +37,7 @@ interface CardTitleProps {
 
 export function CardTitle({ children, className }: CardTitleProps) {
   return (
-    <h3 className={cn('text-xl font-bold text-navy-900', className)}>
+    <h3 className={cn('text-xl font-semibold text-ink-950 font-serif tracking-tight', className)}>
       {children}
     </h3>
   );
@@ -53,10 +49,5 @@ interface CardContentProps {
 }
 
 export function CardContent({ children, className }: CardContentProps) {
-  return (
-    <div className={cn('text-gray-700', className)}>
-      {children}
-    </div>
-  );
+  return <div className={cn('text-ink-600', className)}>{children}</div>;
 }
-

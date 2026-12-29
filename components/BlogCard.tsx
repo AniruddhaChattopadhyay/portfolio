@@ -1,12 +1,8 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { Card, CardHeader, CardTitle, CardContent } from './Card';
-import { Badge } from './Badge';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
+import { Badge } from './Badge';
 import { formatDate } from '@/lib/utils';
 
 interface BlogCardProps {
@@ -16,8 +12,10 @@ interface BlogCardProps {
   date: string;
   tags: string[];
   readingTime: number;
-  index: number;
+  index?: number;
   coverImage?: string;
+  basePath?: string;
+  meta?: React.ReactNode;
 }
 
 export function BlogCard({
@@ -27,59 +25,58 @@ export function BlogCard({
   date,
   tags,
   readingTime,
-  index,
   coverImage,
+  basePath = '/blog',
+  meta,
 }: BlogCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      viewport={{ once: true }}
-    >
-      <Link href={`/blog/${slug}`}>
-        <Card hover className="h-full cursor-pointer overflow-hidden">
-          {coverImage && (
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-gray-100">
-              <Image
-                src={coverImage}
-                alt={title}
-                fill
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-          )}
-          <CardHeader>
-            <CardTitle className="text-xl mb-3 hover:text-primary-600 transition-colors">
-              {title}
-            </CardTitle>
-            <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600 mb-3">
-              <span className="flex items-center">
-                <Calendar size={14} className="mr-1" />
-                {formatDate(date)}
-              </span>
-              <span className="flex items-center">
-                <Clock size={14} className="mr-1" />
-                {readingTime} min read
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {tags.slice(0, 3).map((tag) => (
-                <Badge key={tag} variant="secondary" className="text-xs">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-gray-700 mb-4 line-clamp-3">{excerpt}</p>
-            <div className="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
-              Read more <ArrowRight className="ml-1" size={16} />
-            </div>
-          </CardContent>
-        </Card>
-      </Link>
-    </motion.div>
+    <Link href={`${basePath}/${slug}`} className="group block h-full">
+      <article className="bg-surface rounded-xl border border-paper-border overflow-hidden flex flex-col h-full transition-all duration-200 hover:border-ink-900/30 hover:shadow-[0_14px_34px_-18px_rgba(14,16,20,0.2)] hover:-translate-y-0.5">
+        {coverImage && (
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-paper-muted border-b border-paper-border">
+            <Image
+              src={coverImage}
+              alt={title}
+              fill
+              className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+          </div>
+        )}
+        <div className="p-6 flex flex-col flex-1">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-500 mb-3">
+            <span className="inline-flex items-center gap-1">
+              <Calendar size={13} />
+              {formatDate(date)}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Clock size={13} />
+              {readingTime} min read
+            </span>
+          </div>
+
+          <h3 className="font-serif text-xl font-medium text-ink-950 tracking-tight mb-2.5 group-hover:text-vermilion-600 transition-colors">
+            {title}
+          </h3>
+
+          <p className="text-sm text-ink-600 leading-relaxed mb-5 line-clamp-3 flex-1">
+            {excerpt}
+          </p>
+
+          <div className="flex flex-wrap gap-1.5 mb-4">
+            {tags.slice(0, 3).map((tag) => (
+              <Badge key={tag} variant="default" className="font-mono text-[11px]">
+                {tag}
+              </Badge>
+            ))}
+            {meta}
+          </div>
+
+          <div className="pt-3.5 border-t border-paper-border text-sm font-medium text-ink-950 group-hover:text-vermilion-600 inline-flex items-center gap-1.5 transition-colors">
+            <span>Read article</span>
+            <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+          </div>
+        </div>
+      </article>
+    </Link>
   );
 }
-

@@ -1,218 +1,253 @@
-'use client';
-
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, Download, GraduationCap, MapPin } from 'lucide-react';
+import { PageHeader } from '@/components/PageHeader';
 import { Section, SectionHeader } from '@/components/Section';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/Card';
 import { Badge } from '@/components/Badge';
-import { GraduationCap, Award, Brain, Code } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Button } from '@/components/Button';
+import { education, profile, technicalStack } from '@/lib/data';
 
-const education = {
-  institution: 'Indian Institute of Technology, Kharagpur',
-  period: '2017 - 2022',
-  degree: 'B.Tech + M.Tech in Industrial Engineering (Industrial Electronics)',
-  cgpa: '8.66/10.0',
-  minor: 'Minor in Computer Science (9.31/10)',
-  specialization: 'Micro specialization in AI (8.74/10)',
-  achievements: [
-    'Best M.Tech Thesis Award for contributions to network science and machine learning',
-    'Published research in top-tier conferences (NeSy 2025, JCDL 2020)',
-    'Maintained high academic standards while pursuing entrepreneurial ventures',
-  ],
+export const metadata = {
+  title: 'About',
+  description:
+    'Background, education at IIT Kharagpur, research collaborators, and technical stack of Aniruddha Chattopadhyay.',
 };
 
-const expertise = [
+const collaborators = [
   {
-    icon: Brain,
-    title: 'Machine Learning & AI',
-    skills: ['Large Language Models (LLMs)', 'Vision-Language Models (VLMs)', 'Reinforcement Learning', 'Neural Networks', 'Transfer Learning'],
+    name: 'Prof. Kaushik Roy',
+    affiliation: 'Assistant Professor, University of Alabama',
+    work: 'Neurosymbolic AI, Metatuning, Vouch, TraceForge & QBranch',
   },
   {
-    icon: Code,
-    title: 'Software Engineering',
-    skills: ['Python', 'PyTorch', 'TensorFlow', 'React/Next.js', 'TypeScript', 'Full-stack Development'],
+    name: 'Prof. Plaban Kumar Bhowmick',
+    affiliation: 'Head, Dept. of Artificial Intelligence, IIT Kharagpur',
+    work: 'M.Tech Thesis Advisor · Academic Genealogy Graphs (JCDL 2020, SSRN 2024)',
   },
   {
-    icon: Award,
-    title: 'Research & Innovation',
-    skills: ['Research Paper Writing', 'Experiment Design', 'Model Architecture', 'Optimization', 'Evaluation Metrics'],
+    name: 'Raj Dandekar',
+    affiliation: 'MIT',
+    work: 'Metatuning (NeSy 2025 & Neurosymbolic AI 2026)',
   },
-];
-
-const interests = [
-  'Multimodal AI Systems',
-  'Large Language Models',
-  'Computer Vision',
-  'Reinforcement Learning',
-  'AI Safety & Alignment',
-  'Generative AI',
-  'Edge AI & Optimization',
-  'AI for Social Good',
+  {
+    name: 'Ashraf Abdul-Muumin',
+    affiliation: 'University of Alabama',
+    work: 'Vouch (arXiv 2611.31736), TraceForge (arXiv 2612.10029) & QBranch',
+  },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      {/* Hero Section */}
-      <Section className="bg-gradient-to-br from-navy-900 to-navy-800 text-white">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <h1 className="text-4xl md:text-5xl font-bold font-serif mb-6">
-              About Me
-            </h1>
-            <p className="text-xl text-gray-300 leading-relaxed mb-6">
-              I&apos;m a passionate ML Engineer and Researcher from India, currently preparing 
-              to pursue my Master&apos;s degree in the United States. My journey in AI and machine 
-              learning has been driven by a deep curiosity about how intelligent systems can 
-              solve real-world problems.
-            </p>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              With a strong academic foundation from IIT Kharagpur, hands-on experience in 
-              industry, and a track record of entrepreneurial success, I bring a unique blend 
-              of theoretical knowledge and practical expertise to every project I undertake.
-            </p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex justify-center"
-          >
-            <div className="relative w-64 h-64 md:w-80 md:h-80">
-              <Image
-                src="/images/profile.jpeg"
-                alt="Aniruddha Chattopadhyay"
-                width={320}
-                height={320}
-                className="rounded-lg shadow-2xl object-cover"
-              />
-            </div>
-          </motion.div>
-        </div>
-      </Section>
+      <PageHeader
+        eyebrow="About"
+        title="An engineer who builds production AI — and a researcher who tests its limits"
+        subtitle="IIT Kharagpur dual-degree alumnus working across multi-tenant agentic systems, hybrid RAG, neurosymbolic reasoning, and verifiable LLM evaluation."
+      />
 
-      {/* Education Section */}
-      <Section className="bg-white">
-        <SectionHeader title="Education" />
-        <Card className="max-w-4xl mx-auto">
-          <div className="flex items-start space-x-4">
-            <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-              <GraduationCap className="text-primary-600" size={24} />
-            </div>
-            <div className="flex-1">
-              <CardHeader>
-                <CardTitle className="text-2xl">{education.institution}</CardTitle>
-                <p className="text-gray-600 mt-2">{education.period}</p>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div>
-                    <p className="text-lg font-semibold text-navy-900">{education.degree}</p>
-                    <div className="flex flex-wrap gap-2 mt-2">
-                      <Badge variant="primary">CGPA: {education.cgpa}</Badge>
-                      <Badge variant="secondary">{education.minor}</Badge>
-                      <Badge variant="success">{education.specialization}</Badge>
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-navy-900 mb-2">Key Achievements:</h4>
-                    <ul className="space-y-2">
-                      {education.achievements.map((achievement, index) => (
-                        <li key={index} className="flex items-start">
-                          <span className="text-primary-600 mr-2">•</span>
-                          <span className="text-gray-700">{achievement}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </CardContent>
+      {/* Bio + Photos */}
+      <Section className="bg-paper border-b border-paper-border">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-7 space-y-5 text-base text-ink-700 leading-relaxed">
+            <p className="text-lg text-ink-900 font-medium leading-relaxed">
+              My work sits at the intersection of two worlds that too rarely talk to each other:
+              high-stakes production AI engineering and empirical neurosymbolic AI research.
+            </p>
+            <p>
+              In production, I architect multi-tenant agentic systems where correctness is
+              non-negotiable. At <strong className="text-ink-950">PVX Partners</strong>, I lead core
+              development on{' '}
+              <Link href="/projects/delta" className="text-vermilion-600 underline underline-offset-4">
+                Delta
+              </Link>
+              , a natural-language-to-ClickHouse SQL analytics copilot and autonomous monitoring
+              engine enforcing strict tenant isolation at SQL-rewrite time. In parallel with{' '}
+              <strong className="text-ink-950">Mosaiq AI</strong>, I am a core contributor to{' '}
+              <Link
+                href="/projects/konversai"
+                className="text-vermilion-600 underline underline-offset-4"
+              >
+                KonversAI
+              </Link>
+              , shipping hybrid BM25 + pgvector + Cohere Rerank retrieval, source-disagreement
+              detection, Twilio + OpenAI Live voice agents, and fleet-wide polite web crawling.
+            </p>
+            <p>
+              In research, those same production failure modes shape my papers: studying when
+              judge-guided prompt refinement helps or plateaus (
+              <strong className="text-ink-950">Metatuning</strong>, NeSy 2025 &amp; Neurosymbolic AI
+              2026), defending tool-calling agents against post-deployment schema and candidate-set
+              drift (<strong className="text-ink-950">SchemaShield-Lite</strong>, NGEN-AI 2026),
+              verifying counterfactual interventions on LLM-generated simulators (
+              <strong className="text-ink-950">Vouch</strong>, 2026), and auditing what questions
+              raw process records can genuinely answer (
+              <strong className="text-ink-950">TraceForge</strong>, 2026).
+            </p>
+            <p>
+              Earlier, I built LLM evaluation SDKs and Garak red-teaming agents at{' '}
+              <strong className="text-ink-950">Maxim AI</strong>, commercial &amp; logistics ML at{' '}
+              <strong className="text-ink-950">AB InBev</strong> (Pint Award), volunteered as Lead ML
+              Engineer for <strong className="text-ink-950">Turn The Bus NGO</strong>, and co-founded
+              ventures including <strong className="text-ink-950">Care4U</strong> (acquired by the
+              Government of West Bengal, serving 1M+ elderly users),{' '}
+              <strong className="text-ink-950">Bookopedia</strong> ($750K ARR), and{' '}
+              <strong className="text-ink-950">2Vid</strong>.
+            </p>
+
+            <div className="flex flex-wrap gap-3 pt-4">
+              <a href={profile.links.cv} download>
+                <Button variant="primary">
+                  <Download size={15} />
+                  Download Full CV
+                </Button>
+              </a>
+              <Link href="/research">
+                <Button variant="outline">
+                  Read Publications
+                  <ArrowRight size={15} />
+                </Button>
+              </Link>
             </div>
           </div>
-        </Card>
-      </Section>
 
-      {/* Expertise Section */}
-      <Section className="bg-gray-50">
-        <SectionHeader
-          title="Areas of Expertise"
-          subtitle="Core competencies and technical skills"
-        />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {expertise.map((area, index) => {
-            const Icon = area.icon;
-            return (
-              <motion.div
-                key={area.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <Card className="h-full">
-                  <CardHeader>
-                    <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4">
-                      <Icon className="text-primary-600" size={24} />
-                    </div>
-                    <CardTitle>{area.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2">
-                      {area.skills.map((skill, idx) => (
-                        <li key={idx} className="flex items-start">
-                          <span className="text-primary-600 mr-2">•</span>
-                          <span className="text-gray-700">{skill}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            );
-          })}
+          {/* Editorial Photo Stack */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="bg-surface rounded-2xl border border-paper-border p-2.5">
+              <div className="relative aspect-[4/3.3] rounded-xl overflow-hidden bg-ink-900">
+                <Image
+                  src="/images/profile-photo2.jpeg"
+                  alt="Aniruddha Chattopadhyay near the Golden Gate Bridge in San Francisco"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 440px"
+                  className="object-cover object-[50%_42%]"
+                />
+              </div>
+              <div className="flex items-center justify-between px-2 pt-2.5 pb-1 font-mono text-[11px] text-ink-500">
+                <span className="inline-flex items-center gap-1">
+                  <MapPin size={12} />
+                  San Francisco · Hackathon Circuit &apos;25
+                </span>
+                <span>Golden Gate</span>
+              </div>
+            </div>
+          </div>
         </div>
       </Section>
 
-      {/* Research Interests */}
-      <Section className="bg-white">
+      {/* Education */}
+      <Section className="bg-paper-muted/50 border-b border-paper-border">
         <SectionHeader
-          title="Research Interests"
-          subtitle="Topics I'm passionate about exploring"
+          eyebrow="01 / Education"
+          title={education.institution}
+          subtitle={`Dual Degree (10 semesters) · ${education.period} · CGPA ${education.cgpa}`}
         />
-        <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
-          {interests.map((interest, index) => (
-            <motion.div
-              key={interest}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3, delay: index * 0.05 }}
-              viewport={{ once: true }}
+
+        <div className="rounded-2xl border border-paper-border bg-surface p-6 sm:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-vermilion-50 text-vermilion-600 border border-vermilion-100">
+                  <GraduationCap size={18} />
+                </span>
+                <span className="font-mono text-xs uppercase tracking-wider text-ink-500">
+                  {education.period} · CGPA {education.cgpa}
+                </span>
+              </div>
+
+              <div className="space-y-1.5">
+                {education.degrees.map((deg) => (
+                  <p key={deg} className="font-serif text-xl font-medium text-ink-950">
+                    {deg}
+                  </p>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                <Badge variant="primary">{education.specialization}</Badge>
+                <Badge variant="teal">{education.minor}</Badge>
+              </div>
+
+              <div className="pt-3 border-t border-paper-border space-y-2 text-sm text-ink-700">
+                <p>
+                  <strong className="text-ink-950">M.Tech Thesis:</strong> {education.thesis}
+                </p>
+                <p>
+                  <strong className="text-ink-950">Advisor:</strong> {education.advisor}
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-500 mb-3">
+                Selected CS &amp; AI Coursework
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {education.coursework.map((course) => (
+                  <span
+                    key={course}
+                    className="px-2.5 py-1 rounded-md bg-paper border border-paper-border text-xs text-ink-700"
+                  >
+                    {course}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* Technical Stack */}
+      <Section className="bg-paper border-b border-paper-border">
+        <SectionHeader
+          eyebrow="02 / Capabilities"
+          title="Technical Stack & Systems Fluency"
+          subtitle="Grouped by the layers I design and own across research prototypes and multi-tenant production deployments."
+        />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {technicalStack.map((col) => (
+            <div
+              key={col.group}
+              className="rounded-xl border border-paper-border bg-surface p-6"
             >
-              <Badge variant="primary" className="text-base py-2 px-4">
-                {interest}
-              </Badge>
-            </motion.div>
+              <h3 className="font-serif text-xl font-medium text-ink-950 mb-4 pb-3 border-b border-paper-border">
+                {col.group}
+              </h3>
+              <ul className="space-y-2.5 text-sm text-ink-700">
+                {col.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="text-vermilion-600 font-mono text-xs mt-0.5">▸</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </Section>
 
-      {/* Personal Note */}
-      <Section className="bg-navy-900 text-white">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl font-bold font-serif mb-6">Beyond Work</h2>
-          <p className="text-lg text-gray-300 leading-relaxed">
-            When I&apos;m not building AI systems or conducting research, I enjoy participating 
-            in hackathons, contributing to open-source projects, and mentoring aspiring engineers. 
-            I believe in the power of collaboration and knowledge sharing to drive innovation forward.
-          </p>
+      {/* Research Collaborators */}
+      <Section className="bg-paper-muted/50">
+        <SectionHeader
+          eyebrow="03 / Academic Network"
+          title="Research Advisors & Collaborators"
+          subtitle="Grateful to work alongside researchers across University of Alabama, IIT Kharagpur, and MIT."
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {collaborators.map((person) => (
+            <div
+              key={person.name}
+              className="rounded-xl border border-paper-border bg-surface p-5"
+            >
+              <h3 className="font-serif text-xl font-medium text-ink-950">{person.name}</h3>
+              <p className="font-mono text-xs text-vermilion-700 mt-0.5 mb-2">
+                {person.affiliation}
+              </p>
+              <p className="text-sm text-ink-600 leading-relaxed">{person.work}</p>
+            </div>
+          ))}
         </div>
       </Section>
     </>
   );
 }
-

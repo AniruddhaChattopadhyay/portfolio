@@ -1,136 +1,131 @@
-'use client';
-
 import React from 'react';
-import { Section, SectionHeader } from '@/components/Section';
+import {
+  ArrowUpRight,
+  Download,
+  Github,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  MapPin,
+} from 'lucide-react';
+import { PageHeader } from '@/components/PageHeader';
+import { Section } from '@/components/Section';
 import { ContactForm } from '@/components/ContactForm';
-import { Card } from '@/components/Card';
-import { Mail, Linkedin, Github, MapPin, Phone } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { CopyEmailButton } from '@/components/CopyEmailButton';
+import { Button } from '@/components/Button';
+import { profile } from '@/lib/data';
 
-const contactInfo = [
+export const metadata = {
+  title: 'Contact',
+  description:
+    'Get in touch with Aniruddha Chattopadhyay regarding AI systems engineering, neurosymbolic AI research collaborations, or advisory.',
+};
+
+const channels = [
   {
-    icon: Mail,
-    label: 'Email',
-    value: 'studyaniruddha@gmail.com',
-    href: 'mailto:studyaniruddha@gmail.com',
-  },
-  {
-    icon: Linkedin,
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/aniruddha-chattopadhyay',
-    href: 'https://linkedin.com/in/aniruddha-chattopadhyay',
+    icon: GraduationCap,
+    label: 'Google Scholar',
+    value: 'Publications & Citations',
+    href: profile.links.scholar,
   },
   {
     icon: Github,
     label: 'GitHub',
     value: 'github.com/AniruddhaChattopadhyay',
-    href: 'https://github.com/AniruddhaChattopadhyay',
+    href: profile.links.github,
   },
   {
-    icon: MapPin,
-    label: 'Location',
-    value: 'India (Open to relocation)',
-    href: null,
+    icon: Linkedin,
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/aniruddha-chattopadhyay',
+    href: profile.links.linkedin,
   },
   {
-    icon: Phone,
-    label: 'Phone',
-    value: '+91-8017243383',
-    href: 'tel:+918017243383',
+    icon: Mail,
+    label: 'Email',
+    value: profile.email,
+    href: `mailto:${profile.email}`,
   },
 ];
 
 export default function ContactPage() {
   return (
     <>
-      {/* Hero Section */}
-      <Section className="bg-gradient-to-br from-navy-900 to-navy-800 text-white">
-        <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold font-serif mb-6">
-            Get in Touch
-          </h1>
-          <p className="text-xl text-gray-300">
-            I&apos;m always open to discussing new opportunities, research collaborations, 
-            or just having a conversation about AI and technology.
-          </p>
-        </div>
-      </Section>
+      <PageHeader
+        eyebrow="Contact"
+        title="Let’s start a conversation"
+        subtitle="Whether you’re working on neurosymbolic AI research, reliable LLM agent architectures, PhD / research collaborations, or hard production AI systems — I’d love to hear from you."
+      />
 
-      {/* Contact Info Section */}
-      <Section className="bg-white">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-12">
-          {contactInfo.map((info, index) => {
-            const Icon = info.icon;
-            return (
-              <motion.div
-                key={info.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <Card className="text-center h-full">
-                  <div className="flex flex-col items-center">
-                    <div className="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mb-3">
-                      <Icon className="text-primary-600" size={24} />
+      <Section className="bg-paper">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Left Direct Channels */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="rounded-xl border border-paper-border bg-surface p-6">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-vermilion-600 mb-2">
+                Direct Email
+              </p>
+              <p className="text-sm text-ink-600 mb-4 leading-relaxed">
+                Fastest way to reach me for research collaborations, technical discussions, or
+                speaking/advisory inquiries.
+              </p>
+              <CopyEmailButton email={profile.email} variant="light" className="w-full justify-center" />
+            </div>
+
+            <div className="rounded-xl border border-paper-border bg-surface divide-y divide-paper-border overflow-hidden">
+              {channels.map((ch) => {
+                const Icon = ch.icon;
+                return (
+                  <a
+                    key={ch.label}
+                    href={ch.href}
+                    target={ch.href.startsWith('http') ? '_blank' : undefined}
+                    rel={ch.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="flex items-center justify-between gap-3 p-4 hover:bg-paper transition-colors group"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-paper-muted text-ink-800 group-hover:bg-vermilion-50 group-hover:text-vermilion-600 transition-colors">
+                        <Icon size={17} />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[11px] uppercase tracking-wider text-ink-500">
+                          {ch.label}
+                        </p>
+                        <p className="text-sm font-medium text-ink-950 truncate">{ch.value}</p>
+                      </div>
                     </div>
-                    <h3 className="text-sm font-semibold text-gray-600 mb-2">
-                      {info.label}
-                    </h3>
-                    {info.href ? (
-                      <a
-                        href={info.href}
-                        target={info.href.startsWith('http') ? '_blank' : undefined}
-                        rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        className="text-sm text-navy-900 hover:text-primary-600 transition-colors break-all"
-                      >
-                        {info.value}
-                      </a>
-                    ) : (
-                      <p className="text-sm text-navy-900">{info.value}</p>
-                    )}
-                  </div>
-                </Card>
-              </motion.div>
-            );
-          })}
-        </div>
-      </Section>
+                    <ArrowUpRight
+                      size={15}
+                      className="text-ink-400 group-hover:text-vermilion-600 shrink-0 transition-colors"
+                    />
+                  </a>
+                );
+              })}
+            </div>
 
-      {/* Contact Form Section */}
-      <Section className="bg-gray-50">
-        <SectionHeader
-          title="Send Me a Message"
-          subtitle="Fill out the form below and I&apos;ll get back to you as soon as possible"
-        />
-        <ContactForm />
-      </Section>
-
-      {/* Additional Info */}
-      <Section className="bg-white">
-        <div className="max-w-3xl mx-auto">
-          <div className="bg-gradient-to-br from-navy-50 to-primary-50 rounded-lg p-8">
-            <h2 className="text-2xl font-bold text-navy-900 mb-4 text-center">
-              Looking for Graduate Opportunities
-            </h2>
-            <p className="text-gray-700 leading-relaxed text-center mb-6">
-              I&apos;m actively seeking opportunities to pursue my Master&apos;s degree in Computer Science, 
-              with a focus on AI/ML, in the United States. If you&apos;re a faculty member or know of 
-              relevant programs, I&apos;d love to connect!
-            </p>
-            <div className="flex justify-center">
-              <a
-                href="/Aniruddha_Chattopadhyay_CV.pdf"
-                download
-                className="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-700 transition-colors"
-              >
-                Download My CV
+            <div className="rounded-xl border border-paper-border bg-paper-muted/70 p-6 flex items-center justify-between gap-4">
+              <div>
+                <p className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-600 mb-1">
+                  <MapPin size={13} />
+                  {profile.location}
+                </p>
+                <p className="text-xs text-ink-500">Updated Curriculum Vitae (PDF)</p>
+              </div>
+              <a href={profile.links.cv} download>
+                <Button variant="primary" size="sm">
+                  <Download size={14} />
+                  CV
+                </Button>
               </a>
             </div>
+          </div>
+
+          {/* Right Form */}
+          <div className="lg:col-span-7">
+            <ContactForm />
           </div>
         </div>
       </Section>
     </>
   );
 }
-

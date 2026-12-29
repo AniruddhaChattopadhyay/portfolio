@@ -3,34 +3,23 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
-import { Section } from '@/components/Section';
-import { Badge } from '@/components/Badge';
-import { Button } from '@/components/Button';
 import { ArrowLeft, Calendar, Clock, RefreshCw } from 'lucide-react';
+import { Section } from '@/components/Section';
+import { Button } from '@/components/Button';
 import { getAllPosts, getPostBySlug } from '@/lib/mdx';
 import { formatDate } from '@/lib/utils';
 import { mdxComponents } from '@/components/mdx';
 import { TableOfContents } from '@/components/mdx/TableOfContents';
-import { isBlogEnabled } from '@/lib/config';
 import remarkGfm from 'remark-gfm';
 import rehypePrismPlus from 'rehype-prism-plus';
 
 interface BlogPostPageProps {
-  params: Promise<{
-    slug: string;
-  }>;
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  // Don't generate blog pages in production
-  if (!isBlogEnabled) {
-    return [];
-  }
-  
   const posts = getAllPosts();
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps) {
@@ -38,13 +27,11 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
   const post = getPostBySlug(slug);
 
   if (!post) {
-    return {
-      title: 'Post Not Found',
-    };
+    return { title: 'Post Not Found' };
   }
 
   return {
-    title: `${post.title} | Aniruddha Chattopadhyay`,
+    title: post.title,
     description: post.excerpt,
     openGraph: {
       title: post.title,
@@ -58,11 +45,6 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  // Hide blog in production
-  if (!isBlogEnabled) {
-    notFound();
-  }
-
   const { slug } = await params;
   const post = getPostBySlug(slug);
 
@@ -72,23 +54,55 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
-      {/* Back Button */}
-      <Section className="bg-white py-8">
-        <div className="max-w-4xl mx-auto">
-          <Link href="/blog">
-            <Button variant="ghost" className="mb-4">
-              <ArrowLeft className="mr-2" size={16} />
-              Back to Blog
-            </Button>
+      <section className="bg-ink-950 text-paper bg-ink-grid border-b border-white/10 py-14 md:py-18">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-ink-300 hover:text-white mb-7 transition-colors"
+          >
+            <ArrowLeft size={14} />
+            Back to Blog
           </Link>
-        </div>
-      </Section>
 
-      {/* Cover Image */}
-      {post.coverImage && (
-        <Section className="bg-white pt-0 pb-8">
-          <div className="max-w-4xl mx-auto">
-            <div className="relative aspect-[2/1] w-full overflow-hidden rounded-xl">
+          <h1 className="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-white leading-[1.1] mb-6">
+            {post.title}
+          </h1>
+
+          <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-ink-300 mb-5">
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar size={14} />
+              {formatDate(post.date)}
+            </span>
+            {post.lastUpdated && (
+              <span className="inline-flex items-center gap-1.5">
+                <RefreshCw size={14} />
+                Updated {formatDate(post.lastUpdated)}
+              </span>
+            )}
+            <span className="inline-flex items-center gap-1.5">
+              <Clock size={14} />
+              {post.readingTime} min read
+            </span>
+            <span>· {post.author}</span>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {post.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-2.5 py-0.5 rounded-md bg-white/10 border border-white/12 font-mono text-xs text-paper"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Section className="bg-paper">
+        <div className="max-w-3xl mx-auto">
+          {post.coverImage && (
+            <div className="relative aspect-[2/1] w-full overflow-hidden rounded-xl border border-paper-border mb-10">
               <Image
                 src={post.coverImage}
                 alt={post.title}
@@ -97,53 +111,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 priority
               />
             </div>
-          </div>
-        </Section>
-      )}
+          )}
 
-      {/* Article Header */}
-      <Section className="bg-gradient-to-br from-navy-900 to-navy-800 text-white py-12">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold font-serif mb-6">
-            {post.title}
-          </h1>
-          <div className="flex flex-wrap items-center gap-4 text-gray-300 mb-6">
-            <span className="flex items-center">
-              <Calendar size={16} className="mr-2" />
-              {formatDate(post.date)}
-            </span>
-            {post.lastUpdated && (
-              <span className="flex items-center">
-                <RefreshCw size={16} className="mr-2" />
-                Updated: {formatDate(post.lastUpdated)}
-              </span>
-            )}
-            <span className="flex items-center">
-              <Clock size={16} className="mr-2" />
-              {post.readingTime} min read
-            </span>
-            <span>By {post.author}</span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {post.tags.map((tag) => (
-              <Badge key={tag} variant="primary" className="bg-primary-600">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        </div>
-      </Section>
-
-      {/* Article Content */}
-      <Section className="bg-white">
-        <div className="max-w-4xl mx-auto">
-          {/* Table of Contents */}
           <TableOfContents content={post.content} />
-          
-          {/* Main Content */}
-          <article className="prose prose-lg prose-navy max-w-none">
-            <MDXRemote 
-              source={post.content} 
+
+          <article className="prose max-w-none">
+            <MDXRemote
+              source={post.content}
               components={mdxComponents}
               options={{
                 mdxOptions: {
@@ -153,23 +127,27 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               }}
             />
           </article>
-        </div>
-      </Section>
 
-      {/* Author Bio */}
-      <Section className="bg-gray-50">
-        <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-8">
-          <h3 className="text-2xl font-bold text-navy-900 mb-4">
-            About the Author
-          </h3>
-          <p className="text-gray-700 leading-relaxed mb-4">
-            <strong>Aniruddha Chattopadhyay</strong> is an ML Engineer and Researcher 
-            specializing in Multimodal AI, LLMs, and Computer Vision. He holds a B.Tech + M.Tech 
-            from IIT Kharagpur and has published research in top-tier conferences.
-          </p>
-          <Link href="/about">
-            <Button variant="outline">Learn More About Me</Button>
-          </Link>
+          {/* Author Footer */}
+          <div className="mt-14 pt-8 border-t border-paper-border rounded-2xl bg-surface border p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-wider text-vermilion-600 mb-1">
+                Written by
+              </p>
+              <h3 className="font-serif text-2xl font-medium text-ink-950 mb-1">
+                Aniruddha Chattopadhyay
+              </h3>
+              <p className="text-sm text-ink-600 max-w-xl leading-relaxed">
+                AI Systems Engineer &amp; Neurosymbolic AI Researcher (IIT Kharagpur), building
+                Delta at PVX Partners and KonversAI at Mosaiq AI.
+              </p>
+            </div>
+            <Link href="/about" className="shrink-0">
+              <Button variant="outline" size="sm">
+                About Me
+              </Button>
+            </Link>
+          </div>
         </div>
       </Section>
     </>

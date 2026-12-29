@@ -3,23 +3,34 @@ import { cn } from '@/lib/utils';
 
 interface BadgeProps {
   children: React.ReactNode;
-  variant?: 'default' | 'primary' | 'secondary' | 'success' | 'warning';
+  variant?:
+    | 'default'
+    | 'primary'
+    | 'secondary'
+    | 'success'
+    | 'warning'
+    | 'ink'
+    | 'teal'
+    | 'outline';
   className?: string;
 }
 
 export function Badge({ children, variant = 'default', className }: BadgeProps) {
-  const variants = {
-    default: 'bg-gray-100 text-gray-800',
-    primary: 'bg-primary-100 text-primary-800',
-    secondary: 'bg-navy-100 text-navy-800',
-    success: 'bg-green-100 text-green-800',
-    warning: 'bg-yellow-100 text-yellow-800',
+  const variants: Record<NonNullable<BadgeProps['variant']>, string> = {
+    default: 'bg-paper-muted text-ink-700 border border-paper-border',
+    primary: 'bg-vermilion-50 text-vermilion-700 border border-vermilion-200',
+    secondary: 'bg-paper-muted text-ink-800 border border-paper-border',
+    success: 'bg-teal-50 text-teal-700 border border-teal-100',
+    teal: 'bg-teal-50 text-teal-700 border border-teal-100',
+    warning: 'bg-amber-50 text-amber-900 border border-amber-200',
+    ink: 'bg-ink-900 text-paper border border-ink-800',
+    outline: 'bg-transparent text-ink-700 border border-paper-border',
   };
 
   return (
     <span
       className={cn(
-        'inline-flex items-center px-3 py-1 rounded-full text-sm font-medium',
+        'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium tracking-tight',
         variants[variant],
         className
       )}
@@ -28,4 +39,3 @@ export function Badge({ children, variant = 'default', className }: BadgeProps) 
     </span>
   );
 }
-

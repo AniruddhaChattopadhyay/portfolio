@@ -3,129 +3,196 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Download, Github, Linkedin, Mail } from 'lucide-react';
-import { Button } from './Button';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Download,
+  Github,
+  GraduationCap,
+  Linkedin,
+  Mail,
+} from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Button } from './Button';
+import { profile } from '@/lib/data';
 
 export function Hero() {
   return (
-    <section className="relative text-white py-20 md:py-32 min-h-[90vh] flex items-center overflow-hidden">
-      {/* Cover Photo Background */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/cover.png"
-          alt="Cover background"
-          fill
-          className="object-cover"
-          priority
-        />
-        {/* Dark overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-900/80 to-navy-800/70"></div>
-      </div>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
+    <section className="relative bg-paper bg-editorial-grid border-b border-paper-border overflow-hidden">
+      {/* Subtle warm radial light */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-32 right-0 h-[520px] w-[520px] rounded-full bg-vermilion-200/25 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-0 left-0 h-[360px] w-[360px] rounded-full bg-teal-100/35 blur-3xl"
+      />
+
+      <div className="relative max-w-6xl mx-auto px-5 sm:px-8 py-14 md:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Editorial Copy */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-7"
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-serif mb-6">
-              Aniruddha Chattopadhyay
+            {/* Eyebrow */}
+            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-surface border border-paper-border mb-7">
+              <span className="h-2 w-2 rounded-full bg-vermilion-600 animate-pulse" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-700">
+                AI Systems Engineer &amp; Neurosymbolic Researcher
+              </span>
+            </div>
+
+            {/* Display Heading */}
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.65rem] leading-[1.07] tracking-[-0.025em] text-ink-950 font-medium mb-6">
+              Building reliable AI agents{' '}
+              <span className="italic text-vermilion-600 font-normal">
+                — and studying why they break.
+              </span>
             </h1>
-            <p className="text-xl md:text-2xl text-blue-200 mb-4">
-              ML Engineer & AI Researcher
+
+            {/* Crisp Bio */}
+            <p className="text-base sm:text-lg text-ink-700 leading-relaxed max-w-2xl mb-6">
+              I&apos;m <strong className="font-semibold text-ink-950">Aniruddha Chattopadhyay</strong>,
+              an IIT Kharagpur alumnus working at the boundary of production agentic systems and
+              neurosymbolic AI research. Currently architecting{' '}
+              <Link
+                href="/projects/delta"
+                className="text-ink-950 underline decoration-vermilion-500/60 underline-offset-4 hover:decoration-vermilion-600 font-medium"
+              >
+                Delta
+              </Link>{' '}
+              at PVX Partners and{' '}
+              <Link
+                href="/projects/konversai"
+                className="text-ink-950 underline decoration-vermilion-500/60 underline-offset-4 hover:decoration-vermilion-600 font-medium"
+              >
+                KonversAI
+              </Link>{' '}
+              at Mosaiq AI, while publishing on judge-guided refinement, tool-interface drift, and
+              verifiable LLM reasoning.
             </p>
-            <p className="text-lg text-gray-300 mb-8 leading-relaxed">
-              Specializing in Multimodal AI, Large Language Models, and Computer Vision. 
-              IIT Kharagpur Alumni with publications in top-tier conferences and a passion 
-              for building AI systems that make a difference.
-            </p>
-            
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4 mb-8">
-              <Link href="/contact">
-                <Button size="lg" variant="primary" className="bg-primary-600 hover:bg-primary-700">
-                  Get in Touch <ArrowRight className="ml-2" size={20} />
+
+            {/* Primary Actions */}
+            <div className="flex flex-wrap items-center gap-3 mb-8">
+              <Link href="/projects">
+                <Button size="lg" variant="primary">
+                  Explore Selected Work
+                  <ArrowRight size={17} />
                 </Button>
               </Link>
-              <a href="/Aniruddha_Chattopadhyay_CV.pdf" download>
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-navy-900">
-                  Download CV <Download className="ml-2" size={20} />
+              <Link href="/research">
+                <Button size="lg" variant="outline">
+                  Research &amp; Papers
+                </Button>
+              </Link>
+              <a href={profile.links.cv} download>
+                <Button size="lg" variant="ghost" className="text-ink-700">
+                  <Download size={16} />
+                  CV (PDF)
                 </Button>
               </a>
             </div>
 
-            {/* Social Links */}
-            <div className="flex space-x-4">
+            {/* Social / Academic Links */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-5 border-t border-paper-border text-sm text-ink-600">
               <a
-                href="https://github.com/AniruddhaChattopadhyay"
+                href={profile.links.scholar}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                aria-label="GitHub"
+                className="inline-flex items-center gap-1.5 hover:text-vermilion-600 transition-colors"
               >
-                <Github size={24} />
+                <GraduationCap size={16} />
+                <span>Google Scholar</span>
+                <ArrowUpRight size={13} className="opacity-60" />
               </a>
               <a
-                href="https://linkedin.com/in/aniruddha-chattopadhyay"
+                href={profile.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                aria-label="LinkedIn"
+                className="inline-flex items-center gap-1.5 hover:text-vermilion-600 transition-colors"
               >
-                <Linkedin size={24} />
+                <Github size={16} />
+                <span>GitHub</span>
+                <ArrowUpRight size={13} className="opacity-60" />
               </a>
               <a
-                href="mailto:studyaniruddha@gmail.com"
-                className="text-gray-300 hover:text-white transition-colors"
-                aria-label="Email"
+                href={profile.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-vermilion-600 transition-colors"
               >
-                <Mail size={24} />
+                <Linkedin size={16} />
+                <span>LinkedIn</span>
+                <ArrowUpRight size={13} className="opacity-60" />
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-1.5 hover:text-vermilion-600 transition-colors"
+              >
+                <Mail size={16} />
+                <span>{profile.email}</span>
               </a>
             </div>
           </motion.div>
 
-          {/* Right Content - Image */}
+          {/* Editorial Portrait Frame */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex justify-center lg:justify-end"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.12 }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
-              <div className="absolute inset-0 bg-primary-500 rounded-full blur-3xl opacity-20"></div>
-              <div className="relative w-full h-full rounded-full border-4 border-white/10 shadow-2xl overflow-hidden">
-                <Image
-                  src="/images/profile.jpeg"
-                  alt="Aniruddha Chattopadhyay"
-                  fill
-                  className="object-cover object-[center_50%]"
-                  priority
-                />
+            <div className="w-full max-w-[390px]">
+              <div className="bg-surface rounded-2xl border border-paper-border p-3 shadow-[0_24px_56px_-28px_rgba(14,16,20,0.28)]">
+                <div className="relative aspect-[4/4.4] w-full rounded-xl overflow-hidden bg-ink-900">
+                  <Image
+                    src="/images/profile.jpeg"
+                    alt="Aniruddha Chattopadhyay at GitHub HQ in San Francisco"
+                    fill
+                    sizes="(max-width: 1024px) 90vw, 390px"
+                    className="object-cover object-[50%_18%]"
+                    priority
+                  />
+                  {/* Subtle bottom gradient for crisp caption legibility */}
+                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink-950/80 via-ink-950/25 to-transparent" />
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-mono text-white/90">
+                    <span>GITHUB HQ · SAN FRANCISCO</span>
+                    <span className="px-2 py-0.5 rounded bg-white/15 backdrop-blur-xs">
+                      IIT KGP &apos;22
+                    </span>
+                  </div>
+                </div>
+
+                {/* Editorial Monograph Caption Strip */}
+                <div className="pt-3.5 pb-1 px-1.5 grid grid-cols-3 gap-2 text-center divide-x divide-paper-border">
+                  <div>
+                    <div className="font-serif text-lg font-semibold text-ink-950">2,144</div>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-ink-500">
+                      &apos;26 Commits
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-serif text-lg font-semibold text-ink-950">6 Papers</div>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-ink-500">
+                      NeSy · NGEN-AI
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-serif text-lg font-semibold text-ink-950">1M+</div>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-ink-500">
+                      Care4U Users
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </motion.div>
         </div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-        >
-          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-1.5 h-1.5 bg-white rounded-full mt-2"
-            />
-          </div>
-        </motion.div>
       </div>
     </section>
   );
 }
-
