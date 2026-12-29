@@ -1,49 +1,42 @@
 import React from 'react';
-import { notFound } from 'next/navigation';
-import { Section } from '@/components/Section';
+import { PageHeader } from '@/components/PageHeader';
 import { BlogClientWrapper } from '@/components/BlogClientWrapper';
 import { getPaginatedPosts, getAllTags } from '@/lib/mdx';
-import { isBlogEnabled } from '@/lib/config';
+
+export const metadata = {
+  title: 'Blog',
+  description: 'Long-form writing on production AI systems, RAG, LLM evaluation, and neurosymbolic research.',
+};
 
 interface BlogPageProps {
   searchParams: Promise<{ page?: string }>;
 }
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {
-  // Hide blog in production
-  if (!isBlogEnabled) {
-    notFound();
-  }
-
   const params = await searchParams;
   const page = parseInt(params.page || '1', 10);
-  
+
   const { posts, totalPages, currentPage, totalPosts } = getPaginatedPosts(page);
   const allTags = getAllTags();
 
   return (
     <>
-      {/* Hero Section */}
-      <Section className="bg-gradient-to-br from-navy-900 to-navy-800 text-white">
-        <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold font-serif mb-6">
-            Blog
-          </h1>
-          <p className="text-xl text-gray-300">
-            Thoughts on AI, machine learning, research, and technology
-          </p>
-          {totalPosts > 0 && (
-            <p className="text-sm text-gray-400 mt-4">
+      <PageHeader
+        eyebrow="Writing · Blog"
+        title="Essays & Technical Deep Dives"
+        subtitle="Notes on building reliable LLM systems, hybrid retrieval, agent evaluation, and lessons from research."
+        meta={
+          totalPosts > 0 ? (
+            <p className="font-mono text-xs text-ink-500">
               {totalPosts} {totalPosts === 1 ? 'article' : 'articles'} published
             </p>
-          )}
-        </div>
-      </Section>
+          ) : undefined
+        }
+      />
 
-      {/* Blog Content */}
-      <BlogClientWrapper 
-        posts={posts} 
-        allTags={allTags} 
+      <BlogClientWrapper
+        posts={posts}
+        allTags={allTags}
         currentPage={currentPage}
         totalPages={totalPages}
       />

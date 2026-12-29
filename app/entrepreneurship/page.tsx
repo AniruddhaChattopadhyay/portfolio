@@ -1,174 +1,98 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
+import { ArrowRight, Award, Rocket, TrendingUp, Users } from 'lucide-react';
+import { PageHeader } from '@/components/PageHeader';
 import { Section, SectionHeader } from '@/components/Section';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/Card';
-import { Badge } from '@/components/Badge';
+import { ProjectCard } from '@/components/ProjectCard';
 import { Button } from '@/components/Button';
-import { Rocket, TrendingUp, Users, Award, ArrowRight } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { featuredProjects } from '@/lib/data';
 
-const entrepreneurshipVentures = featuredProjects.filter(
-  (p) => p.category === 'entrepreneurship'
-);
+export const metadata = {
+  title: 'Entrepreneurship',
+  description:
+    'Ventures founded by Aniruddha Chattopadhyay: 2Vid, Care4U (acquired by Govt. of West Bengal), and Bookopedia ($750K ARR).',
+};
+
+const ventures = featuredProjects.filter((p) => p.category === 'entrepreneurship');
 
 const highlights = [
-  {
-    icon: Rocket,
-    title: '3 Ventures Founded',
-    description: 'Successfully launched and scaled multiple startups',
-  },
-  {
-    icon: TrendingUp,
-    title: '$750K ARR',
-    description: 'Scaled Bookopedia to significant revenue',
-  },
-  {
-    icon: Users,
-    title: '1M+ Users',
-    description: 'Care4U serves over 1 million elderly users',
-  },
-  {
-    icon: Award,
-    title: 'Government Acquisition',
-    description: 'Care4U acquired by Govt. of West Bengal',
-  },
+  { icon: Rocket, value: '3', label: 'Ventures Founded' },
+  { icon: Users, value: '1M+', label: 'Elderly Users on Care4U' },
+  { icon: TrendingUp, value: '$750K', label: 'Peak Bookopedia ARR' },
+  { icon: Award, value: '1 Exit', label: 'Acquired by Govt. of West Bengal' },
 ];
 
 export default function EntrepreneurshipPage() {
   return (
     <>
-      {/* Hero Section */}
-      <Section className="bg-gradient-to-br from-navy-900 to-navy-800 text-white">
-        <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold font-serif mb-6">
-            Entrepreneurship Journey
-          </h1>
-          <p className="text-xl text-gray-300">
-            Building innovative solutions and creating impact through technology ventures
-          </p>
-        </div>
-      </Section>
+      <PageHeader
+        eyebrow="Founded Ventures"
+        title="Entrepreneurship & Zero-to-One Products"
+        subtitle="Building products from first commit to real users, revenue, and acquisition — from on-device elderly healthcare to used-book marketplaces and AI video synthesis."
+      />
 
-      {/* Highlights Section */}
-      <Section className="bg-white">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {highlights.map((highlight, index) => {
-            const Icon = highlight.icon;
+      {/* Metrics Strip */}
+      <div className="bg-ink-950 text-paper border-b border-white/10 py-10">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {highlights.map((item) => {
+            const Icon = item.icon;
             return (
-              <motion.div
-                key={highlight.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
+              <div
+                key={item.label}
+                className="rounded-xl border border-white/10 bg-white/[0.03] p-5"
               >
-                <Card className="text-center h-full">
-                  <div className="flex flex-col items-center">
-                    <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mb-4">
-                      <Icon className="text-primary-600" size={32} />
-                    </div>
-                    <h3 className="text-2xl font-bold text-navy-900 mb-2">
-                      {highlight.title}
-                    </h3>
-                    <p className="text-gray-600">{highlight.description}</p>
-                  </div>
-                </Card>
-              </motion.div>
+                <Icon size={18} className="text-vermilion-500 mb-3" />
+                <div className="font-serif text-3xl font-medium text-white">{item.value}</div>
+                <div className="font-mono text-[11px] uppercase tracking-wider text-ink-400 mt-1">
+                  {item.label}
+                </div>
+              </div>
             );
           })}
         </div>
-      </Section>
+      </div>
 
-      {/* Ventures Section */}
-      <Section className="bg-gray-50">
+      {/* Ventures Grid */}
+      <Section className="bg-paper border-b border-paper-border">
         <SectionHeader
-          title="My Ventures"
-          subtitle="Startups and businesses I've founded and scaled"
+          eyebrow="01 / Ventures"
+          title="Companies & Products Founded"
+          subtitle="Click into any venture for technical architecture, stack details, and outcomes."
         />
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {entrepreneurshipVentures.map((venture, index) => (
-            <motion.div
-              key={venture.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card hover className="h-full">
-                <CardHeader>
-                  <CardTitle className="text-2xl mb-3">{venture.title}</CardTitle>
-                  <Badge variant="primary" className="w-fit mb-3">
-                    {venture.date}
-                  </Badge>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-700 mb-4 leading-relaxed">
-                    {venture.longDescription || venture.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {venture.technologies.slice(0, 3).map((tech) => (
-                      <Badge key={tech} variant="secondary" className="text-xs">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                  <Link
-                    href={`/projects/${venture.id}`}
-                    className="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center"
-                  >
-                    Learn more <ArrowRight className="ml-1" size={16} />
-                  </Link>
-                </CardContent>
-              </Card>
-            </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {ventures.map((venture) => (
+            <ProjectCard key={venture.id} project={venture} />
           ))}
         </div>
       </Section>
 
-      {/* Philosophy Section */}
-      <Section className="bg-white">
-        <div className="max-w-4xl mx-auto">
-          <SectionHeader title="Entrepreneurial Philosophy" />
-          <div className="bg-gradient-to-br from-navy-50 to-primary-50 rounded-lg p-8 md:p-12">
-            <blockquote className="text-xl text-gray-800 leading-relaxed mb-6">
-              "I believe in building technology that solves real problems and creates 
-              meaningful impact. Each venture I've started has been driven by a desire 
-              to make people's lives better through innovative solutions."
-            </blockquote>
-            <div className="space-y-4 text-gray-700">
-              <p className="leading-relaxed">
-                My entrepreneurial journey started during my undergraduate years at IIT Kharagpur, 
-                where I identified opportunities to leverage technology for social good and business growth.
-              </p>
-              <p className="leading-relaxed">
-                From building an AI healthcare solution that now serves over a million users, to creating 
-                a marketplace that connected book lovers across India, each venture has taught me valuable 
-                lessons about product development, user acquisition, and scaling operations.
-              </p>
-              <p className="leading-relaxed">
-                Today, I continue to explore the intersection of AI and entrepreneurship, building tools 
-                that push the boundaries of what's possible with modern technology.
-              </p>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* CTA Section */}
-      <Section className="bg-navy-900 text-white">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl font-bold font-serif mb-6">
-            Let's Build Something Together
-          </h2>
-          <p className="text-xl text-gray-300 mb-8">
-            Interested in collaborating on an innovative project or discussing startup ideas?
+      {/* Philosophy */}
+      <Section className="bg-paper-muted/50">
+        <div className="max-w-3xl mx-auto rounded-2xl border border-paper-border bg-surface p-8 sm:p-10">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-vermilion-600 mb-3">
+            02 / Perspective
           </p>
+          <blockquote className="font-serif text-2xl sm:text-3xl italic text-ink-950 leading-snug mb-6">
+            &ldquo;Shipping for real users — whether elderly citizens, independent College Street
+            booksellers, or growth teams — is the fastest way to learn which technical problems
+            actually matter.&rdquo;
+          </blockquote>
+          <div className="space-y-4 text-sm sm:text-base text-ink-700 leading-relaxed mb-8">
+            <p>
+              Starting ventures during undergrad at IIT Kharagpur trained me to own the full loop:
+              talking directly to users, designing constrained on-device or GPU pipelines, and
+              iterating until a system holds up under real traffic.
+            </p>
+            <p>
+              That founder mindset directly informs how I architect production AI systems today at
+              PVX Partners and Mosaiq AI — obsessing over latency, data isolation, and observable
+              outcomes rather than demo-only benchmarks.
+            </p>
+          </div>
           <Link href="/contact">
-            <Button size="lg" variant="primary" className="bg-primary-600 hover:bg-primary-700">
-              Get in Touch <ArrowRight className="ml-2" size={20} />
+            <Button variant="primary">
+              Discuss a Venture or Idea
+              <ArrowRight size={15} />
             </Button>
           </Link>
         </div>
@@ -176,4 +100,3 @@ export default function EntrepreneurshipPage() {
     </>
   );
 }
-

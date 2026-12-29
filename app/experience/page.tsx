@@ -1,65 +1,91 @@
-import React from 'react';
-import { Section, SectionHeader } from '@/components/Section';
-import { TimelineItem } from '@/components/Timeline';
-import { experiences } from '@/lib/data';
+'use client';
 
-export const metadata = {
-  title: 'Experience | Aniruddha Chattopadhyay',
-  description: 'Professional experience in Machine Learning, AI, and Data Science',
-};
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { PageHeader } from '@/components/PageHeader';
+import { Section } from '@/components/Section';
+import { TimelineItem } from '@/components/Timeline';
+import { Button } from '@/components/Button';
+import { experiences } from '@/lib/data';
+import { cn } from '@/lib/utils';
+
+type ExpFilter = 'all' | 'core' | 'volunteer' | 'internship';
+
+const filters: { id: ExpFilter; label: string }[] = [
+  { id: 'all', label: 'All Roles' },
+  { id: 'core', label: 'Full-Time & Contract' },
+  { id: 'volunteer', label: 'Volunteer & NGO' },
+  { id: 'internship', label: 'Internships' },
+];
 
 export default function ExperiencePage() {
+  const [active, setActive] = useState<ExpFilter>('all');
+
+  const filtered = experiences.filter((exp) => {
+    if (active === 'all') return true;
+    if (active === 'core') return exp.type === 'Full Time' || exp.type === 'Contract';
+    if (active === 'volunteer') return exp.type === 'Volunteer';
+    return exp.type === 'Internship';
+  });
+
   return (
     <>
-      {/* Hero Section */}
-      <Section className="bg-gradient-to-br from-navy-900 to-navy-800 text-white">
-        <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold font-serif mb-6">
-            Professional Experience
-          </h1>
-          <p className="text-xl text-gray-300">
-            A journey through cutting-edge ML engineering, AI research, and data science roles
-          </p>
-        </div>
-      </Section>
+      <PageHeader
+        eyebrow="Career Ledger"
+        title="Professional Experience"
+        subtitle="From enterprise commercial ML at AB InBev and LLM evaluation SDKs at Maxim AI to architecting multi-tenant production AI systems at PVX Partners (Delta) and Mosaiq AI (KonversAI)."
+      />
 
-      {/* Timeline Section */}
-      <Section className="bg-white">
-        <div className="max-w-4xl mx-auto">
-          {experiences.map((exp, index) => (
+      <div className="bg-paper-muted/60 border-b border-paper-border py-5">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-wrap items-center gap-2">
+          {filters.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              onClick={() => setActive(f.id)}
+              className={cn(
+                'px-3.5 py-1.5 rounded-lg font-mono text-xs transition-colors cursor-pointer border',
+                active === f.id
+                  ? 'bg-ink-950 text-paper border-ink-950'
+                  : 'bg-surface text-ink-700 border-paper-border hover:border-ink-900/35'
+              )}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <Section className="bg-paper">
+        <div className="max-w-5xl mx-auto">
+          {filtered.map((exp, idx) => (
             <TimelineItem
               key={exp.id}
-              title={exp.role}
-              subtitle={exp.company}
-              period={`${exp.startDate} – ${exp.endDate}`}
-              location={exp.location}
-              type={exp.type}
-              description={exp.description}
-              technologies={exp.technologies}
-              index={index}
+              experience={exp}
+              isLast={idx === filtered.length - 1}
             />
           ))}
         </div>
       </Section>
 
-      {/* CTA Section */}
-      <Section className="bg-gray-50">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl font-bold font-serif text-navy-900 mb-4">
-            Want to work together?
+      <Section className="bg-paper-muted/60 border-t border-paper-border">
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="font-serif text-3xl font-medium text-ink-950 mb-3">
+            Interested in working together?
           </h2>
-          <p className="text-lg text-gray-600 mb-6">
-            I&apos;m always open to discussing new opportunities and collaborations.
+          <p className="text-base text-ink-600 mb-6">
+            Open to research collaborations, AI systems architecture consulting, and ambitious
+            engineering challenges.
           </p>
-          <a
-            href="/contact"
-            className="inline-block bg-primary-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-primary-700 transition-colors"
-          >
-            Get in Touch
-          </a>
+          <Link href="/contact">
+            <Button variant="primary" size="lg">
+              Get in Touch
+              <ArrowRight size={16} />
+            </Button>
+          </Link>
         </div>
       </Section>
     </>
   );
 }
-

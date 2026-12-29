@@ -6,19 +6,38 @@ import { BlogCard } from './BlogCard';
 import { Badge } from './Badge';
 import { Pagination } from './Pagination';
 import { BlogPost } from '@/lib/types';
+import { cn } from '@/lib/utils';
+
+const statusVariants: Record<string, 'primary' | 'teal' | 'default'> = {
+  ongoing: 'primary',
+  completed: 'teal',
+  paused: 'default',
+};
+
+function getPostStatus(post: BlogPost): string | undefined {
+  return 'status' in post ? (post as BlogPost & { status: string }).status : undefined;
+}
 
 interface BlogClientWrapperProps {
   posts: BlogPost[];
   allTags: string[];
   currentPage?: number;
   totalPages?: number;
+  basePath?: string;
+  emptyTitle?: string;
+  emptyMessage?: string;
+  showStatus?: boolean;
 }
 
-export function BlogClientWrapper({ 
-  posts, 
-  allTags, 
-  currentPage = 1, 
-  totalPages = 1 
+export function BlogClientWrapper({
+  posts,
+  allTags,
+  currentPage = 1,
+  totalPages = 1,
+  basePath = '/blog',
+  emptyTitle = 'No entries yet',
+  emptyMessage = 'Notes and long-form essays will appear here as they are published.',
+  showStatus = false,
 }: BlogClientWrapperProps) {
   const [selectedTag, setSelectedTag] = useState<string>('all');
 
@@ -29,37 +48,47 @@ export function BlogClientWrapper({
 
   return (
     <>
-      {/* Tags Filter */}
       {allTags.length > 0 && (
-        <Section className="bg-gray-50 py-8">
-          <div className="flex flex-wrap justify-center gap-3">
-            <button onClick={() => setSelectedTag('all')}>
-              <Badge
-                variant={selectedTag === 'all' ? 'primary' : 'default'}
-                className="text-base py-2 px-4 cursor-pointer hover:scale-105 transition-transform"
-              >
-                All Posts
-              </Badge>
+        <div className="bg-paper-muted/60 border-b border-paper-border py-5">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-wrap items-center gap-2">
+            <span className="font-mono text-xs uppercase tracking-wider text-ink-500 mr-2">
+              Filter:
+            </span>
+            <button
+              type="button"
+              onClick={() => setSelectedTag('all')}
+              className={cn(
+                'px-3 py-1 rounded-md font-mono text-xs transition-colors cursor-pointer border',
+                selectedTag === 'all'
+                  ? 'bg-ink-950 text-paper border-ink-950'
+                  : 'bg-surface text-ink-700 border-paper-border hover:border-ink-900/30'
+              )}
+            >
+              All ({posts.length})
             </button>
             {allTags.map((tag) => (
-              <button key={tag} onClick={() => setSelectedTag(tag)}>
-                <Badge
-                  variant={selectedTag === tag ? 'primary' : 'default'}
-                  className="text-base py-2 px-4 cursor-pointer hover:scale-105 transition-transform"
-                >
-                  {tag}
-                </Badge>
+              <button
+                key={tag}
+                type="button"
+                onClick={() => setSelectedTag(tag)}
+                className={cn(
+                  'px-3 py-1 rounded-md font-mono text-xs transition-colors cursor-pointer border',
+                  selectedTag === tag
+                    ? 'bg-ink-950 text-paper border-ink-950'
+                    : 'bg-surface text-ink-700 border-paper-border hover:border-ink-900/30'
+                )}
+              >
+                {tag}
               </button>
             ))}
           </div>
-        </Section>
+        </div>
       )}
 
-      {/* Blog Posts Grid */}
-      <Section className="bg-white">
+      <Section className="bg-paper">
         {filteredPosts.length > 0 ? (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredPosts.map((post, index) => (
                 <BlogCard
                   key={post.slug}
@@ -71,32 +100,41 @@ export function BlogClientWrapper({
                   readingTime={post.readingTime}
                   index={index}
                   coverImage={post.coverImage}
+                  basePath={basePath}
+                  meta={
+                    showStatus && getPostStatus(post) ? (
+                      <Badge
+                        variant={statusVariants[getPostStatus(post)!] || 'default'}
+                        className="font-mono text-[11px] capitalize"
+                      >
+                        {getPostStatus(post)}
+                      </Badge>
+                    ) : undefined
+                  }
                 />
               ))}
             </div>
-            
-            {/* Pagination - only show when not filtering by tag */}
+
             {selectedTag === 'all' && totalPages > 1 && (
-              <Pagination 
-                currentPage={currentPage} 
-                totalPages={totalPages} 
-                basePath="/blog" 
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                basePath={basePath}
               />
             )}
           </>
         ) : (
-          <div className="text-center py-20">
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">
-              No blog posts yet
-            </h2>
-            <p className="text-gray-600 max-w-md mx-auto">
-              I&apos;m working on creating insightful content about AI, machine learning, 
-              and my research. Check back soon for updates!
+          <div className="rounded-2xl border border-dashed border-paper-border bg-surface py-16 px-6 text-center max-w-xl mx-auto">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink-400 mb-2">
+              Archive Empty
             </p>
+            <h2 className="font-serif text-2xl font-medium text-ink-950 mb-3">
+              {emptyTitle}
+            </h2>
+            <p className="text-sm text-ink-600 leading-relaxed">{emptyMessage}</p>
           </div>
         )}
       </Section>
     </>
   );
 }
-

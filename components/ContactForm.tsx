@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import { Button } from './Button';
 import { Card } from './Card';
-import { Mail, User, MessageSquare, Send } from 'lucide-react';
+import { Mail, User, MessageSquare, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { profile } from '@/lib/data';
 
 interface FormData {
   name: string;
@@ -36,17 +37,14 @@ export function ContactForm() {
     if (!formData.name.trim()) {
       newErrors.name = 'Name is required';
     }
-
     if (!formData.email.trim()) {
       newErrors.email = 'Email is required';
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Email is invalid';
+      newErrors.email = 'Please enter a valid email address';
     }
-
     if (!formData.subject.trim()) {
       newErrors.subject = 'Subject is required';
     }
-
     if (!formData.message.trim()) {
       newErrors.message = 'Message is required';
     } else if (formData.message.trim().length < 10) {
@@ -59,10 +57,7 @@ export function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (!validateForm()) {
-      return;
-    }
+    if (!validateForm()) return;
 
     setIsSubmitting(true);
     setSubmitStatus('idle');
@@ -70,89 +65,86 @@ export function ContactForm() {
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
       if (!response.ok) {
         throw new Error('Failed to send message');
       }
-      
+
       setSubmitStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
       setErrors({});
-    } catch (error) {
-      console.error('Error submitting form:', error);
+    } catch {
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear error for this field when user starts typing
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
   };
 
+  const inputBase =
+    'w-full px-4 py-3 rounded-lg bg-paper border text-sm text-ink-950 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-vermilion-500/30 focus:border-vermilion-600 transition-colors';
+
   return (
-    <Card className="max-w-2xl mx-auto">
-      <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Name Field */}
-        <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-            <User size={16} className="inline mr-1" />
-            Name
-          </label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 transition-colors ${
-              errors.name ? 'border-red-500' : 'border-gray-300'
-            }`}
-            placeholder="Your name"
-          />
-          {errors.name && (
-            <p className="mt-1 text-sm text-red-600">{errors.name}</p>
-          )}
+    <Card className="p-6 sm:p-8">
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label
+              htmlFor="name"
+              className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-ink-600 mb-2"
+            >
+              <User size={13} />
+              Name
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              className={`${inputBase} ${errors.name ? 'border-red-500' : 'border-paper-border'}`}
+              placeholder="Your name"
+            />
+            {errors.name && <p className="mt-1.5 text-xs text-red-600">{errors.name}</p>}
+          </div>
+
+          <div>
+            <label
+              htmlFor="email"
+              className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-ink-600 mb-2"
+            >
+              <Mail size={13} />
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className={`${inputBase} ${errors.email ? 'border-red-500' : 'border-paper-border'}`}
+              placeholder="you@domain.com"
+            />
+            {errors.email && <p className="mt-1.5 text-xs text-red-600">{errors.email}</p>}
+          </div>
         </div>
 
-        {/* Email Field */}
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-            <Mail size={16} className="inline mr-1" />
-            Email
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 transition-colors ${
-              errors.email ? 'border-red-500' : 'border-gray-300'
-            }`}
-            placeholder="your.email@example.com"
-          />
-          {errors.email && (
-            <p className="mt-1 text-sm text-red-600">{errors.email}</p>
-          )}
-        </div>
-
-        {/* Subject Field */}
-        <div>
-          <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
-            <MessageSquare size={16} className="inline mr-1" />
+          <label
+            htmlFor="subject"
+            className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-ink-600 mb-2"
+          >
+            <MessageSquare size={13} />
             Subject
           </label>
           <input
@@ -161,19 +153,17 @@ export function ContactForm() {
             name="subject"
             value={formData.subject}
             onChange={handleChange}
-            className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 transition-colors ${
-              errors.subject ? 'border-red-500' : 'border-gray-300'
-            }`}
-            placeholder="What is this about?"
+            className={`${inputBase} ${errors.subject ? 'border-red-500' : 'border-paper-border'}`}
+            placeholder="Research collaboration, AI systems, or saying hello"
           />
-          {errors.subject && (
-            <p className="mt-1 text-sm text-red-600">{errors.subject}</p>
-          )}
+          {errors.subject && <p className="mt-1.5 text-xs text-red-600">{errors.subject}</p>}
         </div>
 
-        {/* Message Field */}
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+          <label
+            htmlFor="message"
+            className="block font-mono text-xs uppercase tracking-wider text-ink-600 mb-2"
+          >
             Message
           </label>
           <textarea
@@ -181,47 +171,44 @@ export function ContactForm() {
             name="message"
             value={formData.message}
             onChange={handleChange}
-            rows={6}
-            className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 transition-colors resize-none ${
-              errors.message ? 'border-red-500' : 'border-gray-300'
-            }`}
-            placeholder="Your message..."
+            rows={5}
+            className={`${inputBase} resize-none ${errors.message ? 'border-red-500' : 'border-paper-border'}`}
+            placeholder="Share a bit of context on what you're working on..."
           />
-          {errors.message && (
-            <p className="mt-1 text-sm text-red-600">{errors.message}</p>
-          )}
+          {errors.message && <p className="mt-1.5 text-xs text-red-600">{errors.message}</p>}
         </div>
 
-        {/* Submit Button */}
-        <Button
-          type="submit"
-          variant="primary"
-          size="lg"
-          className="w-full"
-          disabled={isSubmitting}
-        >
+        <Button type="submit" variant="primary" size="lg" className="w-full" disabled={isSubmitting}>
           {isSubmitting ? (
-            'Sending...'
+            'Sending message...'
           ) : (
             <>
-              Send Message <Send size={16} className="ml-2" />
+              <span>Send Message</span>
+              <Send size={15} />
             </>
           )}
         </Button>
 
-        {/* Status Messages */}
         {submitStatus === 'success' && (
-          <div className="p-4 bg-green-50 border border-green-200 rounded-lg text-green-800">
-            Thank you for your message! I&apos;ll get back to you soon.
+          <div className="flex items-start gap-2.5 p-4 rounded-lg bg-teal-50 border border-teal-100 text-sm text-teal-700">
+            <CheckCircle2 size={18} className="shrink-0 mt-0.5" />
+            <span>Message delivered — thank you for reaching out. I&apos;ll reply soon.</span>
           </div>
         )}
+
         {submitStatus === 'error' && (
-          <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-800">
-            Something went wrong. Please try again or email me directly at studyaniruddha@gmail.com
+          <div className="flex items-start gap-2.5 p-4 rounded-lg bg-vermilion-50 border border-vermilion-200 text-sm text-vermilion-700">
+            <AlertCircle size={18} className="shrink-0 mt-0.5" />
+            <span>
+              Could not deliver via the form right now. Please email me directly at{' '}
+              <a href={`mailto:${profile.email}`} className="underline font-medium">
+                {profile.email}
+              </a>
+              .
+            </span>
           </div>
         )}
       </form>
     </Card>
   );
 }
-
